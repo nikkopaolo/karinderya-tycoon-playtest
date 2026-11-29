@@ -125,6 +125,253 @@ html.karinderya-mobile, .karinderya-mobile body {
     -webkit-touch-callout: none;
 }
 		</style>
+		<style id="karinderya-loading-style">
+:root {
+    --loading-art: url("index.loading-art-789a3ad2dba2.webp");
+    --loading-night: #170f0b;
+    --loading-cream: #fae6b4;
+    --loading-amber: #ffbd51;
+}
+
+#status.karinderya-loading {
+    display: grid;
+    place-items: center;
+    container-type: size;
+    visibility: visible;
+    z-index: 5;
+    background: #110c0a;
+}
+
+.loading-frame {
+    position: relative;
+    width: min(100vw, 177.7778vh);
+    width: min(100cqw, 177.7778cqh);
+    aspect-ratio: 16 / 9;
+    container-type: inline-size;
+    overflow: hidden;
+    color: var(--loading-cream);
+    background: var(--loading-night);
+    font-family: Georgia, serif;
+}
+
+.loading-hero {
+    position: absolute;
+    inset: 0 0 21%;
+    overflow: hidden;
+}
+
+.loading-hero img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.loading-hero::after {
+    position: absolute;
+    inset: 79% 0 0;
+    background: linear-gradient(transparent, var(--loading-night));
+    content: "";
+}
+
+.loading-caption {
+    position: absolute;
+    inset: 77% 6% auto;
+    text-align: center;
+    text-shadow: 0 2px 4px var(--loading-night);
+}
+
+.loading-caption h1 {
+    margin: 0;
+    font-size: clamp(14px, 2.18cqw, 52px);
+    line-height: 1.1;
+    letter-spacing: .15em;
+}
+
+.loading-caption p {
+    margin: .5cqw 0 0;
+    font: 600 clamp(10px, 1.26cqw, 23px)/1.2 Arial, sans-serif;
+    color: #f6d58d;
+}
+
+.loading-caption output {
+    margin-left: .6em;
+    font-variant-numeric: tabular-nums;
+    color: var(--loading-cream);
+}
+
+.loading-road {
+    --splash-progress: 0%;
+    position: absolute;
+    inset: 90% 13% auto 9%;
+    height: 3.2%;
+    background: linear-gradient(#564737 0 7%, #39332d 7% 84%, #66513b 84% 94%, #231810 94%);
+    box-shadow: 0 1px 6px #5f3e2266;
+}
+
+.loading-road::before {
+    position: absolute;
+    inset: 44% 0 auto;
+    height: 9%;
+    background: repeating-linear-gradient(90deg, #cdbca1 0 2.2%, transparent 2.2% 4.3%);
+    content: "";
+}
+
+.loading-trail {
+    position: absolute;
+    inset: 37% auto auto 0;
+    width: var(--splash-progress);
+    height: 22%;
+    background: var(--loading-amber);
+    box-shadow: 0 0 .7cqw #ff901a;
+    transition: width .18s ease-out;
+}
+
+.loading-road[data-measured="false"] .loading-trail {
+    width: 24%;
+    background: linear-gradient(90deg, transparent, #ffad39, transparent);
+    box-shadow: none;
+    animation: loading-road-sweep 2s ease-in-out infinite alternate;
+}
+
+@keyframes loading-road-sweep {
+    from { transform: translateX(0); }
+    to { transform: translateX(315%); }
+}
+
+.loading-rider {
+    position: absolute;
+    bottom: 16%;
+    left: var(--splash-progress);
+    width: 8.8%;
+    aspect-ratio: 172 / 134;
+    background: var(--loading-art) 66.2667% 93.3086% / 972.093% auto no-repeat;
+    clip-path: polygon(
+        42% 16%, 49% 9%, 54% 8%, 55% 22%, 57% 26%, 55% 30%,
+        62% 37%, 67% 39%, 69% 33%, 71% 34%, 70% 40%, 75% 43%,
+        79% 47%, 78% 55%, 75% 56%, 77% 61%, 85% 61%, 90% 69%,
+        92% 78%, 92% 87%, 87% 92%, 79% 94%, 71% 91%, 66% 84%,
+        63% 85%, 43% 86%, 37% 92%, 30% 94%, 23% 92%, 20% 86%,
+        18% 76%, 18% 67%, 20% 58%, 15% 56%, 16% 40%, 17% 34%,
+        33% 32%, 35% 34%, 38% 28%, 43% 22%
+    );
+    transform: translateX(-49%);
+    transition: left .18s ease-out;
+}
+
+.loading-shop {
+    position: absolute;
+    inset: auto 2% 6.5% auto;
+    width: 15.7%;
+    aspect-ratio: 298 / 146;
+    background: var(--loading-art) 99.7089% 93.4591% / 561.074% auto no-repeat;
+    mask-image: linear-gradient(90deg, transparent, black 15% 92%, transparent);
+}
+
+.loading-tip {
+    position: absolute;
+    inset: auto 5% 2.2%;
+    margin: 0;
+    text-align: center;
+    font-size: clamp(10px, 1.58cqw, 26px);
+    line-height: 1.12;
+    font-style: italic;
+}
+
+.loading-meter {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.loading-notice {
+    position: absolute;
+    z-index: 1;
+    inset: auto 8% 4%;
+    margin-inline: auto;
+    width: min(32rem, 84%);
+    max-height: 78%;
+    overflow-y: auto;
+    box-sizing: border-box;
+    border: 1px solid #b47c4a;
+    padding: clamp(10px, 1.8cqw, 28px);
+    background: #251710;
+    box-shadow: 0 4px 32px #100905a8;
+    text-align: center;
+    touch-action: pan-y;
+}
+
+.loading-notice strong {
+    font-size: clamp(13px, 2cqw, 29px);
+}
+
+.loading-notice p,
+.loading-notice button {
+    font: 600 clamp(11px, 1.2cqw, 18px)/1.35 Arial, sans-serif;
+}
+
+.loading-notice p {
+    margin: .65em 0 .9em;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.loading-notice button {
+    padding: .5em 1em;
+    border: 1px solid #dbab67;
+    color: #24140c;
+    background: var(--loading-cream);
+    cursor: pointer;
+}
+
+.loading-notice button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+.karinderya-loading[data-failed] :is(.loading-caption, .loading-road, .loading-shop, .loading-tip) {
+    display: none;
+}
+
+@media (orientation: portrait) and (max-width: 600px) {
+    .loading-frame {
+        min-height: 19rem;
+    }
+
+    .loading-hero {
+        inset-block-end: auto;
+        aspect-ratio: 2.24;
+    }
+
+    .loading-caption {
+        inset-block-start: 55%;
+    }
+
+    .loading-road {
+        inset-block-start: 79%;
+    }
+
+    .loading-shop {
+        inset-block-end: 17%;
+    }
+
+    .loading-tip {
+        inset-block-end: 5%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loading-rider,
+    .loading-trail {
+        transition: none;
+    }
+
+    .loading-road[data-measured="false"] .loading-trail {
+        animation: none;
+    }
+}
+		</style>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -135,15 +382,151 @@ html.karinderya-mobile, .karinderya-mobile body {
 			Your browser does not support JavaScript.
 		</noscript>
 
-		<div id="status">
-			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="index.png" alt="">
-			<progress id="status-progress"></progress>
-			<div id="status-notice"></div>
+		<div id="status" class="karinderya-loading">
+			<main class="loading-frame" aria-label="Karinderya Tycoon loading screen">
+				<div class="loading-hero" aria-hidden="true">
+					<img src="index.loading-art-789a3ad2dba2.webp" width="1672" height="941" alt="" fetchpriority="high">
+				</div>
+				<div class="loading-caption">
+					<h1>NAGSASAING PA…</h1>
+					<p><span id="loading-stage" role="status">Connecting…</span><output id="loading-readout" aria-hidden="true"></output></p>
+				</div>
+				<progress id="loading-meter" class="loading-meter" max="100" aria-label="Game download"></progress>
+				<div class="loading-road" data-measured="false" aria-hidden="true">
+					<div class="loading-trail"></div>
+					<div class="loading-rider"></div>
+				</div>
+				<div class="loading-shop" aria-hidden="true"></div>
+				<p class="loading-tip">Libreng sabaw does not mean unlimited patience.</p>
+				<div id="loading-notice" class="loading-notice" role="alert" hidden>
+					<strong>Could not open the karinderya</strong>
+					<p id="loading-details"></p>
+					<button type="button">Reload game</button>
+				</div>
+			</main>
 		</div>
+		<noscript><style>#status.karinderya-loading { display: none; }</style></noscript>
+		<script id="karinderya-loading-setup">
+(() => {
+    const splash = document.getElementById('status');
+    const stage = document.getElementById('loading-stage');
+    const road = splash.querySelector('.loading-road');
+    const meter = document.getElementById('loading-meter');
+    const readout = document.getElementById('loading-readout');
+    const notice = document.getElementById('loading-notice');
+    const retry = notice.querySelector('button');
+    const artwork = splash.querySelector('img');
+    const minimumExposure = 10_000;
+    let fraction = 0;
+    let finished = false;
+    let failed = false;
+    let artworkPaintedAt = null;
+    let nativeClaimed = false;
+    let nativeReady = false;
+    let fallbackReady = false;
+    let releaseTimer;
+
+    function preparing() {
+        if (failed || finished || nativeReady || (!nativeClaimed && fallbackReady)) return;
+        stage.textContent = 'Preparing the karinderya…';
+        readout.textContent = '';
+        meter.hidden = true;
+    }
+
+    function progress(current, total) {
+        if (failed || finished || nativeClaimed || !Number.isFinite(total) || total <= 0 || !Number.isFinite(current)) return;
+        fraction = Math.max(fraction, Math.min(1, current / total));
+        road.dataset.measured = 'true';
+        road.style.setProperty('--splash-progress', `${fraction * 100}%`);
+        if (fraction === 1) {
+            preparing();
+            return;
+        }
+        stage.textContent = 'Downloading game files…';
+        const percent = Math.floor(fraction * 100);
+        meter.value = percent;
+        readout.textContent = `${percent}%`;
+    }
+
+    function releaseIfReady() {
+        clearTimeout(releaseTimer);
+        if (failed || finished || artworkPaintedAt === null || !(nativeClaimed ? nativeReady : fallbackReady)) return;
+        const remaining = minimumExposure - (performance.now() - artworkPaintedAt);
+        if (remaining > 0) {
+            releaseTimer = setTimeout(releaseIfReady, remaining);
+            return;
+        }
+        finished = true;
+        splash.remove();
+        delete window.karinderyaWebLoading;
+        delete window.karinderyaFinishWebSplash;
+        delete window.karinderyaMarkWebReady;
+    }
+
+    function claimNative() {
+        if (finished || failed) return;
+        nativeClaimed = true;
+        preparing();
+        releaseIfReady();
+    }
+
+    function showReady() {
+        stage.textContent = 'Ready to open';
+        readout.textContent = '';
+        meter.hidden = true;
+        road.dataset.measured = 'true';
+        road.style.setProperty('--splash-progress', '100%');
+        releaseIfReady();
+    }
+
+    function markNativeReady() {
+        if (finished || failed) return;
+        nativeClaimed = true;
+        nativeReady = true;
+        showReady();
+    }
+
+    function markFallbackReady() {
+        if (finished || failed || nativeClaimed) return;
+        fallbackReady = true;
+        showReady();
+    }
+
+    function markArtworkPainted() {
+        // Leave a rendered frame between the image's load event and the timer.
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+            artworkPaintedAt = performance.now();
+            releaseIfReady();
+        }));
+    }
+
+    function fail(text) {
+        if (finished || failed) return;
+        failed = true;
+        clearTimeout(releaseTimer);
+        splash.dataset.failed = 'true';
+        meter.hidden = true;
+        document.getElementById('loading-details').textContent = text;
+        notice.hidden = false;
+        retry.focus();
+    }
+
+    retry.addEventListener('click', () => location.reload());
+    if (artwork.complete) {
+        markArtworkPainted();
+    } else {
+        artwork.addEventListener('load', markArtworkPainted, { once: true });
+        artwork.addEventListener('error', markArtworkPainted, { once: true });
+    }
+    window.karinderyaFinishWebSplash = claimNative;
+    window.karinderyaMarkWebReady = markNativeReady;
+    window.karinderyaWebLoading = { progress, preparing, fail, markFallbackReady };
+})();
+		</script>
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.wasm":38034280,"karinderya-0.1.44.pck":25076164},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js","mainPack":"karinderya-0.1.44.pck"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.wasm":38034280,"karinderya-0.1.47.pck":27359240},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js","mainPack":"karinderya-0.1.47.pck"};
 const GODOT_THREADS_ENABLED = false;
 (() => {
     const touchFirst = matchMedia('(pointer: coarse)').matches ||
@@ -205,54 +588,21 @@ const GODOT_THREADS_ENABLED = false;
     }
     canvas.addEventListener('gesturestart', (event) => event.preventDefault(), { passive: false });
 })();
-const engine = new Engine(GODOT_CONFIG);
+const engine = typeof Engine === 'function' ? new Engine(GODOT_CONFIG) : null;
 
 (function () {
-	const statusOverlay = document.getElementById('status');
-	const statusProgress = document.getElementById('status-progress');
-	const statusNotice = document.getElementById('status-notice');
+	const loading = window.karinderyaWebLoading;
 
-	let initializing = true;
-	let statusMode = '';
+    function displayFailureNotice(err) {
+        console.error(err);
+        const message = err instanceof Error ? err.message : String(err || 'Try reloading the game.');
+        loading.fail(message);
+    }
 
-	function setStatusMode(mode) {
-		if (statusMode === mode || !initializing) {
-			return;
-		}
-		if (mode === 'hidden') {
-			statusOverlay.remove();
-			initializing = false;
-			return;
-		}
-		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
-		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
-		statusMode = mode;
-	}
-
-	function setStatusNotice(text) {
-		while (statusNotice.lastChild) {
-			statusNotice.removeChild(statusNotice.lastChild);
-		}
-		const lines = text.split('\n');
-		lines.forEach((line) => {
-			statusNotice.appendChild(document.createTextNode(line));
-			statusNotice.appendChild(document.createElement('br'));
-		});
-	}
-
-	function displayFailureNotice(err) {
-		console.error(err);
-		if (err instanceof Error) {
-			setStatusNotice(err.message);
-		} else if (typeof err === 'string') {
-			setStatusNotice(err);
-		} else {
-			setStatusNotice('An unknown error occurred.');
-		}
-		setStatusMode('notice');
-		initializing = false;
-	}
+    if (!engine) {
+        displayFailureNotice('The game engine could not download. Check your connection and reload.');
+        return;
+    }
 
 	const missing = Engine.getMissingFeatures({
 		threads: GODOT_THREADS_ENABLED,
@@ -282,7 +632,7 @@ const engine = new Engine(GODOT_CONFIG);
 				// Reload if there was no error.
 				window.location.reload();
 			}).catch((err) => {
-				console.error('Error while registering service worker:', err);
+				displayFailureNotice(err);
 			});
 		} else {
 			// Display the message as usual
@@ -290,20 +640,12 @@ const engine = new Engine(GODOT_CONFIG);
 			displayFailureNotice(missingMsg + missing.join('\n'));
 		}
 	} else {
-		setStatusMode('progress');
-		engine.startGame({
-			'onProgress': function (current, total) {
-				if (current > 0 && total > 0) {
-					statusProgress.value = current;
-					statusProgress.max = total;
-				} else {
-					statusProgress.removeAttribute('value');
-					statusProgress.removeAttribute('max');
-				}
-			},
-		}).then(() => {
-			setStatusMode('hidden');
-		}, displayFailureNotice);
+		engine.startGame({ onProgress: loading.progress }).then(() => {
+            // The native bootstrap claims the splash and signals when the destination is ready.
+            loading.preparing();
+            // Older scene packs have no first-frame callback.
+            setTimeout(loading.markFallbackReady, 1000);
+        }, displayFailureNotice);
 	}
 }());
 		</script>
