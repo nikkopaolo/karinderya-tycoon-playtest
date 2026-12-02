@@ -6,7 +6,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = 'playtest-0.1.56';
+const CACHE_VERSION = 'playtest-0.1.63-4a3ae0e6d232c571';
 /** @type {string} */
 const CACHE_PREFIX = 'Karinderya Tycoo-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
@@ -16,17 +16,17 @@ const OFFLINE_URL = 'index.offline.html';
 const ENSURE_CROSSORIGIN_ISOLATION_HEADERS = false;
 // Files that will be cached on load.
 /** @type {string[]} */
-const CACHED_FILES = ["index.html","index.js","index.offline.html","index.icon.png","index.apple-touch-icon.png","index.audio.worklet.js","index.audio.position.worklet.js","index.loading-art-789a3ad2dba2.webp"];
+const CACHED_FILES = ["index.html","index.js","index.offline.html","index.icon.png","index.apple-touch-icon.png","index.audio.worklet.js","index.audio.position.worklet.js","index.loading-art-789a3ad2dba2.webp","index.loading-art-d5f8593a9a15.webp","index.loading-art-961b35508ffa.webp","index.loading-art-76201f1bfe87.webp"];
 // Files that we might not want the user to preload, and will only be cached on first load.
 /** @type {string[]} */
-const CACHEABLE_FILES = ["index.wasm","karinderya-0.1.56.pck"];
+const CACHEABLE_FILES = ["index.wasm","karinderya-0.1.63-4a3ae0e6d232c571.pck"];
 const FULL_CACHE = CACHED_FILES.concat(CACHEABLE_FILES);
 
 self.addEventListener('install', (event) => {
 	event.waitUntil(caches.open(CACHE_NAME).then((cache) => {
         // Finish caching the engine and game pack before marking this install ready.
         const appShell = ["index.manifest.json", "index.144x144.png", "index.180x180.png", "index.512x512.png"];
-        const requests = FULL_CACHE.concat(appShell).map((name) => new Request(name, { cache: 'reload' }));
+        const requests = FULL_CACHE.concat(appShell).map((name) => new Request(name, { cache: name.startsWith('index.loading-art-') ? 'force-cache' : 'reload' }));
         return cache.addAll(requests).then(() => self.skipWaiting());
     }));
 });

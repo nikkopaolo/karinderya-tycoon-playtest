@@ -127,7 +127,7 @@ html.karinderya-mobile, .karinderya-mobile body {
 		</style>
 		<style id="karinderya-loading-style">
 :root {
-    --loading-art: url("index.loading-art-789a3ad2dba2.webp");
+    --loading-road-art: url("index.loading-art-76201f1bfe87.webp");
     --loading-night: #170f0b;
     --loading-cream: #fae6b4;
     --loading-amber: #ffbd51;
@@ -244,7 +244,7 @@ html.karinderya-mobile, .karinderya-mobile body {
     left: var(--splash-progress);
     width: 8.8%;
     aspect-ratio: 172 / 134;
-    background: var(--loading-art) 66.2667% 93.3086% / 972.093% auto no-repeat;
+    background: var(--loading-road-art) 0.7843% 76.4706% / 396.5116% auto no-repeat;
     clip-path: polygon(
         42% 16%, 49% 9%, 54% 8%, 55% 22%, 57% 26%, 55% 30%,
         62% 37%, 67% 39%, 69% 33%, 71% 34%, 70% 40%, 75% 43%,
@@ -263,7 +263,7 @@ html.karinderya-mobile, .karinderya-mobile body {
     inset: auto 2% 6.5% auto;
     width: 15.7%;
     aspect-ratio: 298 / 146;
-    background: var(--loading-art) 99.7089% 93.4591% / 561.074% auto no-repeat;
+    background: var(--loading-road-art) 98.9583% 60% / 228.8591% auto no-repeat;
     mask-image: linear-gradient(90deg, transparent, black 15% 92%, transparent);
 }
 
@@ -334,6 +334,16 @@ html.karinderya-mobile, .karinderya-mobile body {
     display: none;
 }
 
+@media (orientation: landscape) and (pointer: coarse) and (min-aspect-ratio: 16/9) {
+    .loading-frame {
+        width: 100vw;
+        height: 100vh;
+        width: 100cqw;
+        height: 100cqh;
+        aspect-ratio: auto;
+    }
+}
+
 @media (orientation: portrait) and (max-width: 600px) {
     .loading-frame {
         min-height: 19rem;
@@ -385,10 +395,10 @@ html.karinderya-mobile, .karinderya-mobile body {
 		<div id="status" class="karinderya-loading">
 			<main class="loading-frame" aria-label="Karinderya Tycoon loading screen">
 				<div class="loading-hero" aria-hidden="true">
-					<img src="index.loading-art-789a3ad2dba2.webp" width="1672" height="941" alt="" fetchpriority="high">
+					<img alt="" fetchpriority="high">
 				</div>
 				<div class="loading-caption">
-					<h1>NAGSASAING PA…</h1>
+					<h1></h1>
 					<p><span id="loading-stage" role="status">Connecting…</span><output id="loading-readout" aria-hidden="true"></output></p>
 				</div>
 				<progress id="loading-meter" class="loading-meter" max="100" aria-label="Game download"></progress>
@@ -397,7 +407,7 @@ html.karinderya-mobile, .karinderya-mobile body {
 					<div class="loading-rider"></div>
 				</div>
 				<div class="loading-shop" aria-hidden="true"></div>
-				<p class="loading-tip">Libreng sabaw does not mean unlimited patience.</p>
+				<p class="loading-tip"></p>
 				<div id="loading-notice" class="loading-notice" role="alert" hidden>
 					<strong>Could not open the karinderya</strong>
 					<p id="loading-details"></p>
@@ -416,6 +426,17 @@ html.karinderya-mobile, .karinderya-mobile body {
     const notice = document.getElementById('loading-notice');
     const retry = notice.querySelector('button');
     const artwork = splash.querySelector('img');
+    const cards = [{"art": "index.loading-art-789a3ad2dba2.webp", "heading": "NAGSASAING PA\u2026", "tip": "Libreng sabaw does not mean unlimited patience."}, {"art": "index.loading-art-d5f8593a9a15.webp", "heading": "MAGKANO ANG KILO, MUNING?", "tip": "Check your palengke list. The cat costs extra."}, {"art": "index.loading-art-961b35508ffa.webp", "heading": "BASTA TUYO ANG ULAM!", "tip": "Takeout goes straight to the cashier. Kuya could use a towel."}];
+    let cardIndex = Math.floor(Math.random() * cards.length);
+    try {
+        const previous = sessionStorage.getItem('karinderya-loading-card');
+        if (previous !== null && cards[Number(previous)]) cardIndex = (Number(previous) + 1) % cards.length;
+        sessionStorage.setItem('karinderya-loading-card', String(cardIndex));
+    } catch (_) { /* Storage can be disabled in embedded browsers. */ }
+    const card = cards[cardIndex];
+    splash.querySelector('h1').textContent = card.heading;
+    splash.querySelector('.loading-tip').textContent = card.tip;
+    artwork.src = card.art;
     const minimumExposure = 10_000;
     let fraction = 0;
     let finished = false;
@@ -520,13 +541,13 @@ html.karinderya-mobile, .karinderya-mobile body {
     }
     window.karinderyaFinishWebSplash = claimNative;
     window.karinderyaMarkWebReady = markNativeReady;
-    window.karinderyaWebLoading = { progress, preparing, fail, markFallbackReady };
+    window.karinderyaWebLoading = { progress, preparing, fail, markFallbackReady, cardIndex };
 })();
 		</script>
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.wasm":38034280,"karinderya-0.1.56.pck":28686984},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js","mainPack":"karinderya-0.1.56.pck"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.wasm":38034280,"karinderya-0.1.63-4a3ae0e6d232c571.pck":31076968},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js","mainPack":"karinderya-0.1.63-4a3ae0e6d232c571.pck"};
 const GODOT_THREADS_ENABLED = false;
 (() => {
     const touchFirst = matchMedia('(pointer: coarse)').matches ||
